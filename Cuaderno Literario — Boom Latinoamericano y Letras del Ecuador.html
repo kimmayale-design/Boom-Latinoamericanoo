@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuaderno Literario — Boom Latinoamericano y Letras del Ecuador</title>
+  <!-- Tipografías editoriales: Fraunces para títulos literarios, Plus Jakarta Sans para lectura ágil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            papel: '#FAF5EC',
+            pergamino: '#F2E8D8',
+            tinta: '#231A14',
+            grafito: '#57493E',
+            terracota: '#B84A27',
+            terracotaOscuro: '#8E3418',
+            esmeralda: '#235B4E',
+            mostaza: '#C68B2C',
+            borde: '#DFD2BE',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Estilos editoriales complementarios y modo lectura */
+    body {
+      background-color: #FAF5EC;
+      color: #231A14;
+      background-image: radial-gradient(#DFD2BE 0.65px, transparent 0.65px);
+      background-size: 22px 22px;
+    }
+
+    body.modo-lectura {
+      background-color: #F7F1E5;
+      background-image: none;
+    }
+
+    body.modo-lectura .ocultar-en-lectura {
+      display: none !important;
+    }
+
+    body.modo-lectura .tarjeta-autor {
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 1.06rem;
+      line-height: 1.82;
+    }
+
+    .papel-sombra {
+      box-shadow: 0 10px 30px -12px rgba(35, 26, 20, 0.14), 0 2px 6px -1px rgba(35, 26, 20, 0.06);
+    }
+
+    .papel-sombra:hover {
+      box-shadow: 0 16px 36px -12px rgba(184, 74, 39, 0.18), 0 4px 10px -2px rgba(35, 26, 20, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-terracota/20 selection:text-terracotaOscuro">
+
+  <!-- Barra superior de asignatura y controles interactivos -->
+  <header class="sticky top-0 z-30 bg-papel/95 backdrop-blur border-b border-borde">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Emblema SVG de pluma y sol andino -->
+        <div class="w-10 h-10 rounded-xl bg-terracota text-papel flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            <path d="M2 2l7.586 7.586"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold uppercase tracking-wider text-terracota truncate">
+            Lengua y Literatura · Docente: MSc. Laura Iza
+          </p>
+          <p class="font-serif font-semibold text-base sm:text-lg text-tinta truncate">
+            Cuaderno Literario Digital
+          </p>
+        </div>
+      </div>
+
+      <!-- Acciones rápidas: Modo lectura e ir a entrega -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="btnModoLectura"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-sm font-medium border border-borde bg-pergamino/80 hover:bg-pergamino text-tinta transition flex items-center gap-2 cursor-pointer"
+          aria-pressed="false"
+        >
+          <svg class="w-4 h-4 text-esmeralda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span id="textoModoLectura">Modo lectura</span>
+        </button>
+
+        <a
+          href="#entrega-docente"
+          class="ocultar-en-lectura px-3.5 py-2 rounded-xl text-sm font-semibold bg-esmeralda hover:bg-[#1b473d] text-papel transition shadow-sm"
+        >
+          Entrega correo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+
+    <!-- 1. ENCABEZADO Y BIENVENIDA CON FICHA EDITABLE DEL ESTUDIANTE -->
+    <section aria-labelledby="titulo-principal" class="bg-pergamino/70 border border-borde rounded-3xl p-6 sm:p-10 papel-sombra relative overflow-hidden">
+      <!-- Decoración geométrica andina sutil en SVG -->
+      <svg class="hidden lg:block absolute -right-8 -top-8 w-56 h-56 text-terracota/10 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+        <polygon points="100,12 188,100 100,188 12,100"></polygon>
+        <circle cx="100" cy="100" r="46" fill="#FAF5EC"></circle>
+        <polygon points="100,62 138,100 100,138 62,100"></polygon>
+      </svg>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-terracota/12 text-terracotaOscuro border border-terracota/25">
+            Bitácora de lectura y creación · Ecuador y América Latina
+          </span>
+
+          <h1 id="titulo-principal" class="font-serif text-3xl sm:text-5xl font-bold text-tinta leading-tight">
+            Voces que transformaron la palabra: del Ecuador al Boom Latinoamericano
+          </h1>
+
+          <p class="text-grafito text-base sm:text-lg leading-relaxed">
+            Bienvenido a este espacio literario creado para la asignatura de <strong>Lengua y Literatura</strong>. Aquí reunimos el eco poético y social de escritores ecuatorianos junto con el análisis biográfico, bibliográfico y crítico de cuatro figuras esenciales del <strong>Boom Latinoamericano</strong>.
+          </p>
+        </div>
+
+        <!-- Ficha editable del estudiante y enlace público -->
+        <aside class="lg:col-span-5 bg-papel border border-borde rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm" aria-label="Datos del estudiante y enlace del blog">
+          <div class="flex items-center justify-between border-b border-borde pb-3">
+            <h2 class="font-serif font-semibold text-lg text-tinta">Ficha del estudiante</h2>
+            <span id="estadoGuardado" class="text-xs font-medium text-esmeralda bg-esmeralda/10 px-2.5 py-0.5 rounded-full">
+              Guardado local
+            </span>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label for="inputEstudiante" class="block text-xs font-semibold uppercase tracking-wide text-grafito mb-1">
+                Nombres y apellidos completos
+              </label>
+              <input
+                id="inputEstudiante"
+                type="text"
+                placeholder="Ej. Valentina Sofía Paredes Cevallos"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-pergamino/50 border border-borde focus:border-terracota focus:bg-white focus:outline-none text-sm text-tinta transition"
+              />
+            </div>
+
+            <div>
+              <label for="inputCurso" class="block text-xs font-semibold uppercase tracking-wide text-grafito mb-1">
+                Curso / Paralelo (opcional)
+              </label>
+              <input
+                id="inputCurso"
+                type="text"
+                placeholder="Ej. 3.º Bachillerato 'B'"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-pergamino/50 border border-borde focus:border-terracota focus:bg-white focus:outline-none text-sm text-tinta transition"
+              />
+            </div>
+
+            <div>
+              <label for="inputEnlaceBlog" class="block text-xs font-semibold uppercase tracking-wide text-grafito mb-1">
+                Enlace público del blog (Blogger, Google Sites, etc.)
+              </label>
+              <input
+                id="inputEnlaceBlog"
+                type="url"
+                placeholder="https://mi-blog-literario.blogspot.com"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-pergamino/50 border border-borde focus:border-terracota focus:bg-white focus:outline-none text-sm text-tinta transition"
+              />
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-grafito border-t border-borde/70">
+            <span>Autoría activa: <strong id="previewNombreEstudiante" class="text-tinta">Estudiante por registrar</strong></span>
+            <button
+              id="btnLimpiarFicha"
+              type="button"
+              class="text-terracota hover:underline font-medium cursor-pointer"
+            >
+              Restablecer ejemplo
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. GALERÍA ILUSTRADA DE ESCRITORES ECUATORIANOS -->
+    <section aria-labelledby="titulo-ecuatorianos" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-borde pb-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-terracota">Raíz literaria nacional</p>
+          <h2 id="titulo-ecuatorianos" class="font-serif text-2xl sm:text-3xl font-bold text-tinta mt-1">
+            Escritores ecuatorianos: memoria, denuncia y lírica
+          </h2>
+        </div>
+        <p class="text-sm text-grafito max-w-md">
+          Cinco voces fundamentales de nuestras letras, acompañadas de ilustraciones SVG y una síntesis alusiva a su legado.
+        </p>
+      </div>
+
+      <div id="gridEcuatorianos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Tarjetas generadas dinámicamente desde datos verificados -->
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN PRINCIPAL: CUATRO ESCRITORES DEL BOOM LATINOAMERICANO -->
+    <section aria-labelledby="titulo-boom" class="space-y-6">
+      <div class="bg-pergamino/80 border border-borde rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <p class="text-xs font-bold uppercase tracking-widest text-esmeralda">Renovación narrativa del siglo XX</p>
+            <h2 id="titulo-boom" class="font-serif text-2xl sm:text-4xl font-bold text-tinta">
+              Cuatro voces esenciales del Boom Latinoamericano
+            </h2>
+            <p class="text-sm sm:text-base text-grafito max-w-2xl">
+              Explora la biografía, las obras más representativas y un comentario crítico-reflexivo sobre una obra elegida de cada autor.
+            </p>
+          </div>
+
+          <!-- Buscador interactivo por nombre, obra o tema -->
+          <div class="ocultar-en-lectura w-full lg:w-80 relative">
+            <label for="buscadorAutores" class="sr-only">Buscar autor, obra o tema</label>
+            <input
+              id="buscadorAutores"
+              type="search"
+              placeholder="Buscar autor, obra o tema..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-papel border border-borde focus:border-terracota focus:bg-white focus:outline-none text-sm text-tinta transition shadow-sm"
+            />
+            <svg class="w-4 h-4 text-grafito absolute left-3.5 top-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Pestañas / Filtros por autor -->
+        <div id="barraFiltros" class="ocultar-en-lectura flex flex-wrap gap-2 pt-1" role="tablist" aria-label="Filtrar escritores del Boom Latinoamericano">
+          <!-- Botones generados por JS -->
+        </div>
+      </div>
+
+      <!-- Contenedor de tarjetas de los 4 autores del Boom -->
+      <div id="contenedorBoom" class="grid grid-cols-1 gap-8">
+        <!-- Renderizado por JS -->
+      </div>
+
+      <!-- Mensaje cuando la búsqueda no arroja resultados -->
+      <div id="sinResultados" class="hidden bg-pergamino/60 border border-dashed border-borde rounded-2xl p-8 text-center space-y-2">
+        <p class="font-serif text-xl font-semibold text-tinta">No se encontraron coincidencias</p>
+        <p class="text-sm text-grafito">Intenta buscar otro título, país o palabra clave, o vuelve a mostrar todos los autores.</p>
+        <button
+          id="btnResetFiltro"
+          type="button"
+          class="mt-2 px-4 py-2 rounded-xl bg-terracota text-papel text-sm font-semibold hover:bg-terracotaOscuro transition cursor-pointer"
+        >
+          Ver los cuatro escritores
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. SECCIÓN DE PRESENTACIÓN Y PLANTILLA DE CORREO INSTITUCIONAL -->
+    <section id="entrega-docente" aria-labelledby="titulo-entrega" class="ocultar-en-lectura bg-pergamino/85 border border-borde rounded-3xl p-6 sm:p-10 papel-sombra space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-esmeralda/15 text-esmeralda">
+            Instrucciones de entrega
+          </span>
+          <h2 id="titulo-entrega" class="font-serif text-2xl sm:text-3xl font-bold text-tinta">
+            Envío por correo institucional
+          </h2>
+          <p class="text-sm sm:text-base text-grafito leading-relaxed">
+            Revisa las indicaciones de la docente <strong>MSc. Laura Iza</strong> antes de enviar tu tarea:
+          </p>
+
+          <ul class="space-y-2.5 text-sm text-tinta">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-terracota text-papel text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Enviar exclusivamente desde tu <strong>correo electrónico institucional</strong> (no usar correo personal).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-terracota text-papel text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Incluir tus <strong>nombres y apellidos completos</strong> y el <strong>enlace público</strong> de tu blog o wiki.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-terracota text-papel text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Destinatario: <strong class="text-terracotaOscuro select-all">laura.iza@docentes.educacion.edu.ec</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-esmeralda text-papel text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">!</span>
+              <span><strong>Nota:</strong> En el correo no va pegado el contenido extenso del blog, sino el enlace y tus datos completos.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Plantilla de correo lista para copiar -->
+        <div class="lg:col-span-7 bg-papel border border-borde rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borde pb-3">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-grafito">Para:</p>
+              <p class="text-sm font-bold text-tinta select-all">laura.iza@docentes.educacion.edu.ec</p>
+            </div>
+            <button
+              id="btnCopiarCorreo"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-terracota hover:bg-terracotaOscuro text-papel text-sm font-semibold transition flex items-center gap-2 shadow-sm cursor-pointer"
+            >
+              <svg id="iconoCopiar" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="textoBotonCopiar">Copiar plantilla de correo</span>
+            </button>
+          </div>
+
+          <div>
+            <label for="plantillaCorreo" class="block text-xs font-semibold uppercase tracking-wider text-grafito mb-2">
+              Mensaje listo para copiar (se actualiza con tu ficha)
+            </label>
+            <textarea
+              id="plantillaCorreo"
+              rows="11"
+              class="w-full p-4 rounded-xl bg-pergamino/45 border border-borde text-sm text-tinta leading-relaxed focus:outline-none focus:border-terracota"
+            ></textarea>
+          </div>
+
+          <!-- Caja de notificación accesible (sin alert) -->
+          <div id="avisoCopia" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-sm font-medium bg-esmeralda/12 text-esmeralda border border-esmeralda/30">
+            Plantilla copiada al portapapeles. Ábrela en tu correo institucional y envíala a laura.iza@docentes.educacion.edu.ec.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-borde bg-pergamino/60 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-grafito">
+      <p>Actividad de Lengua y Literatura · MSc. Laura Iza</p>
+      <p>Diseño editorial interactivo · Información literaria verificada</p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * DATOS LITERARIOS VERIFICADOS
+     * 1) Escritores ecuatorianos: alusión temática precisa sin inventar citas falsas.
+     */
+    const ESCRITORES_ECUATORIANOS = [
+      {
+        id: 'icaza',
+        nombre: 'Jorge Icaza',
+        vida: '1906–1978 · Quito',
+        etiqueta: 'Indigenismo · Generación del 30',
+        alusion: 'Con su novela Huasipungo (1934) llevó a primer plano la denuncia social sobre la explotación de los pueblos indígenas en los Andes ecuatorianos, marcando un hito del realismo social.',
+        acento: '#B84A27',
+        fondoBanner: '#F6E2D7',
+        svgIlustracion: `
+          <svg viewBox="0 0 320 120" class="w-full h-28" fill="none" aria-hidden="true">
+            <rect width="320" height="120" rx="14" fill="#F6E2D7"/>
+            <path d="M0 95 L75 38 L135 82 L205 28 L320 98 L320 120 L0 120 Z" fill="#D99B78" opacity="0.55"/>
+            <path d="M55 120 L135 52 L225 120 Z" fill="#B84A27" opacity="0.25"/>
+            <circle cx="255" cy="36" r="18" fill="#C68B2C" opacity="0.35"/>
+            <path d="M35 88 Q70 72 105 88 T175 88" stroke="#8E3418" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 'palacio',
+        nombre: 'Pablo Palacio',
+        vida: '1906–1947 · Loja',
+        etiqueta: 'Vanguardia · Narrativa experimental',
+        alusion: 'En obras breves y punzantes como Un hombre muerto a puntapiés y Débora rompió los moldes tradicionales del relato ecuatoriano mediante la ironía, el absurdo y la mirada crítica.',
+        acento: '#235B4E',
+        fondoBanner: '#DCECE7',
+        svgIlustracion: `
+          <svg viewBox="0 0 320 120" class="w-full h-28" fill="none" aria-hidden="true">
+            <rect width="320" height="120" rx="14" fill="#DCECE7"/>
+            <rect x="32" y="24" width="64" height="64" rx="10" transform="rotate(-8 32 24)" fill="#235B4E" opacity="0.18"/>
+            <circle cx="170" cy="60" r="34" stroke="#235B4E" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.55"/>
+            <polygon points="245,26 285,92 205,92" fill="#B84A27" opacity="0.22"/>
+            <line x1="25" y1="98" x2="295" y2="24" stroke="#231A14" stroke-width="1.5" opacity="0.25"/>
+          </svg>
+        `
+      },
+      {
+        id: 'dolores',
+        nombre: 'Dolores Veintimilla de Galindo',
+        vida: '1829–1857 · Quito',
+        etiqueta: 'Romanticismo · Voz pionera',
+        alusion: 'Con poemas íntimos y valientes como Quejas y su defensa frente a la pena de muerte y los prejuicios de su tiempo, encarnó la sensibilidad romántica y el coraje de la palabra femenina.',
+        acento: '#8E3418',
+        fondoBanner: '#F8E6E0',
+        svgIlustracion: `
+          <svg viewBox="0 0 320 120" class="w-full h-28" fill="none" aria-hidden="true">
+            <rect width="320" height="120" rx="14" fill="#F8E6E0"/>
+            <path d="M160 22 C132 45, 132 82, 160 98 C188 82, 188 45, 160 22 Z" fill="#B84A27" opacity="0.22"/>
+            <circle cx="160" cy="60" r="14" stroke="#8E3418" stroke-width="2" opacity="0.6"/>
+            <path d="M50 75 Q160 25 270 75" stroke="#C68B2C" stroke-width="2" fill="none" opacity="0.5"/>
+          </svg>
+        `
+      },
+      {
+        id: 'medardo',
+        nombre: 'Medardo Ángel Silva',
+        vida: '1898–1919 · Guayaquil',
+        etiqueta: 'Modernismo · Generación Decapitada',
+        alusion: 'Su musicalidad y melancolía modernista quedaron inmortalizadas en El alma en los labios y El árbol del bien y del mal, convirtiéndose en referente lírico de la tradición guayaquileña.',
+        acento: '#9A6716',
+        fondoBanner: '#F7ECD5',
+        svgIlustracion: `
+          <svg viewBox="0 0 320 120" class="w-full h-28" fill="none" aria-hidden="true">
+            <rect width="320" height="120" rx="14" fill="#F7ECD5"/>
+            <circle cx="80" cy="56" r="28" fill="#C68B2C" opacity="0.25"/>
+            <path d="M120 74 Q165 36 210 74 T300 74" stroke="#9A6716" stroke-width="2.5" fill="none" opacity="0.65"/>
+            <circle cx="255" cy="40" r="8" fill="#235B4E" opacity="0.35"/>
+          </svg>
+        `
+      },
+      {
+        id: 'alicia',
+        nombre: 'Alicia Yánez Cossío',
+        vida: '1928–2023 · Quito',
+        etiqueta: 'Narrativa contemporánea · Memoria y mujer',
+        alusion: 'En novelas como Bruna, soroche y los tíos y Yo vendo unos ojos negros exploró la memoria familiar, la condición de la mujer y los contrastes culturales con prosa lúcida y cercana.',
+        acento: '#235B4E',
+        fondoBanner: '#DFECE8',
+        svgIlustracion: `
+          <svg viewBox="0 0 320 120" class="w-full h-28" fill="none" aria-hidden="true">
+            <rect width="320" height="120" rx="14" fill="#DFECE8"/>
+            <rect x="65" y="26" width="52" height="68" rx="6" fill="#235B4E" opacity="0.2"/>
+            <rect x="134" y="20" width="52" height="74" rx="6" fill="#B84A27" opacity="0.2"/>
+            <rect x="203" y="30" width="52" height="64" rx="6" fill="#C68B2C" opacity="0.25"/>
+          </svg>
+        `
+      }
+    ];
+
+    /**
+     * 2) Cuatro escritores destacados del Boom Latinoamericano
+     * Datos biográficos, obras sobresalientes y comentario crítico-reflexivo estudiantil.
+     */
+    const AUTORES_BOOM = [
+      {
+        id: 'garcia-marquez',
+        nombre: 'Gabriel García Márquez',
+        pais: 'Colombia (Aracataca, 1927 – Ciudad de México, 2014)',
+        distincion: 'Premio Nobel de Literatura 1982',
+        tags: ['realismo mágico', 'macondo', 'periodismo', 'soledad', 'colombia'],
+        biografia: 'Escritor, periodista y guionista colombiano nacido en Aracataca y fallecido en Ciudad de México. Tras iniciarse en el periodismo y los estudios de derecho inconclusos, construyó una obra donde lo cotidiano y lo insólito conviven con naturalidad. Su narrativa renovó la novela hispanoamericana y dio proyección universal a espacios simbólicos como Macondo.',
+        obrasSobresalientes: [
+          { titulo: 'Cien años de soledad', anio: '1967' },
+          { titulo: 'El coronel no tiene quien le escriba', anio: '1961' },
+          { titulo: 'Crónica de una muerte anunciada', anio: '1981' },
+          { titulo: 'El amor en los tiempos del cólera', anio: '1985' },
+          { titulo: 'Relato de un náufrago', anio: '1970' }
+        ],
+        obraDestacada: {
+          titulo: 'Crónica de una muerte anunciada (1981)',
+          comentario: 'Me llama profundamente la atención cómo esta novela corta convierte una tragedia conocida desde la primera línea en un recorrido de tensión creciente. Más allá del misterio aparente, el relato desnuda el peso de las apariencias sociales y la complicidad silenciosa de un pueblo entero: todos saben lo que va a ocurrir, pero una cadena de coincidencias y orgullo impide detenerlo. Como estudiante, me parece fascinante que lea como una investigación periodística sin perder la atmósfera poética y fatalista tan propia del autor.'
+        }
+      },
+      {
+        id: 'cortazar',
+        nombre: 'Julio Cortázar',
+        pais: 'Argentina / Francia (Ixelles, 1914 – París, 1984)',
+        distincion: 'Maestro del relato breve y la novela experimental',
+        tags: ['rayuela', 'cuento fantástico', 'juego lector', 'parís', 'argentina'],
+        biografia: 'Escritor, traductor y profesor vinculado a Argentina y Francia, nacido en Bélgica en el seno de una familia diplomática argentina y radicado gran parte de su vida adulta en París. Se destacó por renovar tanto el cuento fantástico como la arquitectura de la novela, invitando al lector a participar activamente en el sentido del texto.',
+        obrasSobresalientes: [
+          { titulo: 'Rayuela', anio: '1963' },
+          { titulo: 'Bestiario', anio: '1951' },
+          { titulo: 'Final del juego', anio: '1956' },
+          { titulo: 'Historias de cronopios y de famas', anio: '1962' },
+          { titulo: '62. Modelo para armar', anio: '1968' }
+        ],
+        obraDestacada: {
+          titulo: 'Rayuela (1963)',
+          comentario: 'Lo que más me atrapa de Rayuela es que desafía la costumbre de leer un libro de principio a fin como un camino único. Proponer un tablero de lectura donde el lector elige saltos o sigue el orden tradicional transforma la experiencia en una búsqueda compartida entre Horacio Oliveira y quien lee. Es una obra exigente y a la vez entrañable porque convierte la inquietud existencial, el arte y el amor en un juego lúcido sobre cómo habitamos el mundo.'
+        }
+      },
+      {
+        id: 'vargas-llosa',
+        nombre: 'Mario Vargas Llosa',
+        pais: 'Perú (Arequipa, 1936 – Lima, 2025)',
+        distincion: 'Premio Nobel de Literatura 2010 · Premio Cervantes 1994',
+        tags: ['poder', 'polifonía', 'lima', 'autoritarismo', 'perú'],
+        biografia: 'Novelista, ensayista y articulista peruano nacido en Arequipa y fallecido en Lima. Su formación en el Colegio Militar Leoncio Prado y sus estudios universitarios marcaron tempranamente su interés por el poder, la violencia institucional, la libertad individual y las tensiones sociales. Destacó por el rigor estructural de sus novelas y el cruce de voces y tiempos narrativos.',
+        obrasSobresalientes: [
+          { titulo: 'La ciudad y los perros', anio: '1963' },
+          { titulo: 'La casa verde', anio: '1966' },
+          { titulo: 'Conversación en La Catedral', anio: '1969' },
+          { titulo: 'Pantaleón y las visitadoras', anio: '1973' },
+          { titulo: 'La guerra del fin del mundo', anio: '1981' }
+        ],
+        obraDestacada: {
+          titulo: 'La ciudad y los perros (1963)',
+          comentario: 'Esta novela impacta por la crudeza con la que retrata cómo un entorno rígido y autoritario puede moldear o quebrar la conciencia de los jóvenes. Al alternar perspectivas y recuerdos de distintos cadetes en Lima, Vargas Llosa muestra que detrás de la fachada de disciplina suelen esconderse el miedo, la camaradería forzada y las desigualdades sociales. Es una lectura que invita a cuestionar los modelos de autoridad que silencian la empatía.'
+        }
+      },
+      {
+        id: 'fuentes',
+        nombre: 'Carlos Fuentes',
+        pais: 'México (Ciudad de México, 1928 – 2012)',
+        distincion: 'Premio Cervantes 1987 · Premio Príncipe de Asturias de las Letras 1994',
+        tags: ['historia', 'identidad', 'méxico', 'aura', 'modernidad'],
+        biografia: 'Novelista, ensayista y diplomático mexicano cuya vida transcurrió entre distintas ciudades de América y Europa. Fue uno de los grandes impulsores de la modernidad narrativa en lengua española, entrelazando historia nacional, mito, memoria y crítica cultural para examinar las contradicciones y la riqueza de México y América Latina.',
+        obrasSobresalientes: [
+          { titulo: 'La región más transparente', anio: '1958' },
+          { titulo: 'La muerte de Artemio Cruz', anio: '1962' },
+          { titulo: 'Aura', anio: '1962' },
+          { titulo: 'Terra Nostra', anio: '1975' },
+          { titulo: 'Gringo viejo', anio: '1985' }
+        ],
+        obraDestacada: {
+          titulo: 'Aura (1962)',
+          comentario: 'Me sorprende cómo en tan pocas páginas Aura logra crear una atmósfera inquietante donde el pasado parece reclamar su lugar en el presente. La casona oscura, la memoria obstinada de Consuelo y la figura enigmática de Aura construyen un relato breve de tensión gótica y simbólica que no se olvida fácilmente. Demuestra que la literatura no necesita extensión desmedida para dejar una huella profunda en la imaginación.'
+        }
+      }
+    ];
+
+    // Estado de la aplicación
+    const estado = {
+      filtroAutor: 'todos',
+      busqueda: '',
+      modoLectura: false,
+      estudiante: {
+        nombre: '',
+        curso: '',
+        enlace: ''
+      }
+    };
+
+    const STORAGE_KEY = 'blog_literario_laura_iza_v1';
+
+    // Referencias del DOM
+    const elGridEcuatorianos = document.getElementById('gridEcuatorianos');
+    const elBarraFiltros = document.getElementById('barraFiltros');
+    const elContenedorBoom = document.getElementById('contenedorBoom');
+    const elSinResultados = document.getElementById('sinResultados');
+    const elBuscador = document.getElementById('buscadorAutores');
+    const elInputEstudiante = document.getElementById('inputEstudiante');
+    const elInputCurso = document.getElementById('inputCurso');
+    const elInputEnlace = document.getElementById('inputEnlaceBlog');
+    const elPreviewNombre = document.getElementById('previewNombreEstudiante');
+    const elPlantillaCorreo = document.getElementById('plantillaCorreo');
+    const elBtnCopiar = document.getElementById('btnCopiarCorreo');
+    const elTextoCopiar = document.getElementById('textoBotonCopiar');
+    const elAvisoCopia = document.getElementById('avisoCopia');
+    const elBtnModoLectura = document.getElementById('btnModoLectura');
+    const elTextoModoLectura = document.getElementById('textoModoLectura');
+
+    /**
+     * Carga datos guardados en localStorage si existen.
+     */
+    function cargarEstado() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.estudiante) {
+            estado.estudiante = { ...estado.estudiante, ...parsed.estudiante };
+          }
+        }
+      } catch (err) {
+        console.warn('No se pudo leer el almacenamiento local:', err);
+      }
+
+      elInputEstudiante.value = estado.estudiante.nombre;
+      elInputCurso.value = estado.estudiante.curso;
+      elInputEnlace.value = estado.estudiante.enlace;
+      sincronizarFichaYCorreo();
+    }
+
+    /**
+     * Guarda la ficha del estudiante en localStorage.
+     */
+    function guardarEstado() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ estudiante: estado.estudiante }));
+      } catch (err) {
+        console.warn('No se pudo guardar en el almacenamiento local:', err);
+      }
+    }
+
+    /**
+     * Actualiza la vista previa del nombre y redacta la plantilla del correo institucional.
+     */
+    function sincronizarFichaYCorreo() {
+      const nombreLimpio = estado.estudiante.nombre.trim() || '[Nombres y apellidos completos del estudiante]';
+      const cursoLimpio = estado.estudiante.curso.trim();
+      const enlaceLimpio = estado.estudiante.enlace.trim() || '[Enlace público del blog o wiki]';
+
+      elPreviewNombre.textContent = estado.estudiante.nombre.trim() || 'Estudiante por registrar';
+
+      const lineaCurso = cursoLimpio ? `Curso / Paralelo: ${cursoLimpio}\n` : '';
+      elPlantillaCorreo.value =
+`Estimada MSc. Laura Iza,
+
+Reciba un cordial saludo. Por medio de mi correo electrónico institucional comparto el enlace de mi blog literario correspondiente a la actividad de Lengua y Literatura (escritores ecuatorianos y cuatro autores del Boom Latinoamericano):
+
+- Nombres y apellidos completos: ${nombreLimpio}
+${lineaCurso}- Enlace del blog: ${enlaceLimpio}
+
+Quedo atento/a a sus comentarios.
+
+Atentamente,
+${nombreLimpio}`;
+    }
+
+    /**
+     * Renderiza las tarjetas de escritores ecuatorianos con ilustraciones SVG.
+     */
+    function renderEcuatorianos() {
+      elGridEcuatorianos.innerHTML = ESCRITORES_ECUATORIANOS.map((autor) => `
+        <article class="bg-papel border border-borde rounded-2xl overflow-hidden papel-sombra transition flex flex-col">
+          <div class="p-3 pb-0">
+            ${autor.svgIlustracion}
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pergamino text-grafito border border-borde">
+                ${autor.etiqueta}
+              </span>
+              <h3 class="font-serif text-xl font-bold text-tinta">${autor.nombre}</h3>
+              <p class="text-xs font-medium text-terracota">${autor.vida}</p>
+              <p class="text-sm text-grafito leading-relaxed pt-1">
+                ${autor.alusion}
+              </p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /**
+     * Renderiza las pestañas de filtro por autor del Boom Latinoamericano.
+     */
+    function renderFiltrosBoom() {
+      const opciones = [
+        { id: 'todos', etiqueta: 'Todos (4 autores)' },
+        ...AUTORES_BOOM.map((a) => ({ id: a.id, etiqueta: a.nombre }))
+      ];
+
+      elBarraFiltros.innerHTML = opciones.map((op) => {
+        const activo = estado.filtroAutor === op.id;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${activo}"
+            data-filtro="${op.id}"
+            class="px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+              activo
+                ? 'bg-terracota text-papel shadow-sm'
+                : 'bg-papel text-tinta border border-borde hover:bg-pergamino'
+            }"
+          >
+            ${op.etiqueta}
+          </button>
+        `;
+      }).join('');
+
+      elBarraFiltros.querySelectorAll('button[data-filtro]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          estado.filtroAutor = btn.getAttribute('data-filtro');
+          renderFiltrosBoom();
+          renderAutoresBoom();
+        });
+      });
+    }
+
+    /**
+     * Filtra y renderiza los cuatro escritores del Boom Latinoamericano.
+     */
+    function renderAutoresBoom() {
+      const termino = estado.busqueda.trim().toLowerCase();
+
+      const filtrados = AUTORES_BOOM.filter((autor) => {
+        const coincidePestana = estado.filtroAutor === 'todos' || autor.id === estado.filtroAutor;
+        if (!coincidePestana) return false;
+        if (!termino) return true;
+
+        const textoBuscable = [
+          autor.nombre,
+          autor.pais,
+          autor.distincion,
+          autor.biografia,
+          ...autor.tags,
+          ...autor.obrasSobresalientes.map((o) => `${o.titulo} ${o.anio}`),
+          autor.obraDestacada.titulo,
+          autor.obraDestacada.comentario
+        ].join(' ').toLowerCase();
+
+        return textoBuscable.includes(termino);
+      });
+
+      if (filtrados.length === 0) {
+        elContenedorBoom.innerHTML = '';
+        elSinResultados.classList.remove('hidden');
+        return;
+      }
+
+      elSinResultados.classList.add('hidden');
+
+      elContenedorBoom.innerHTML = filtrados.map((autor, index) => `
+        <article class="tarjeta-autor bg-papel border border-borde rounded-3xl p-6 sm:p-8 papel-sombra transition space-y-6">
+          <!-- Cabecera del autor -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-borde pb-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-terracota">
+                Autor #${index + 1} · Boom Latinoamericano
+              </p>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-tinta mt-0.5">
+                ${autor.nombre}
+              </h3>
+              <p class="text-sm text-grafito mt-0.5">${autor.pais}</p>
+            </div>
+            <span class="self-start md:self-center px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-pergamino text-esmeralda border border-borde">
+              ${autor.distincion}
+            </span>
+          </div>
+
+          <!-- Datos biográficos y Obras sobresalientes -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-grafito">Datos biográficos</h4>
+              <p class="text-sm sm:text-base text-tinta leading-relaxed">
+                ${autor.biografia}
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 bg-pergamino/65 border border-borde rounded-2xl p-4 sm:p-5 space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-esmeralda">Obras más sobresalientes</h4>
+              <ul class="space-y-2">
+                ${autor.obrasSobresalientes.map((obra) => `
+                  <li class="flex items-baseline justify-between gap-3 text-sm border-b border-borde/60 last:border-none pb-1.5 last:pb-0">
+                    <span class="font-medium text-tinta italic">${obra.titulo}</span>
+                    <span class="text-xs font-semibold text-grafito shrink-0">${obra.anio}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Obra destacada y comentario crítico-reflexivo -->
+          <div class="bg-pergamino/45 border-l-4 border-terracota rounded-r-2xl p-5 sm:p-6 space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotaOscuro">
+                Obra destacada y comentario reflexivo:
+              </span>
+              <span class="font-serif font-semibold text-base text-tinta italic">
+                ${autor.obraDestacada.titulo}
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-tinta leading-relaxed">
+              ${autor.obraDestacada.comentario}
+            </p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /**
+     * Copia la plantilla de correo usando execCommand para máxima compatibilidad en iframes,
+     * con respaldo a navigator.clipboard si estuviera disponible.
+     */
+    function copiarPlantillaCorreo() {
+      const texto = elPlantillaCorreo.value;
+      let copiado = false;
+
+      try {
+        elPlantillaCorreo.focus();
+        elPlantillaCorreo.select();
+        copiado = document.execCommand('copy');
+      } catch (err) {
+        copiado = false;
+      }
+
+      if (!copiado && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(texto).then(() => {
+          mostrarAvisoCopia();
+        }).catch(() => {
+          mostrarAvisoCopia(true);
+        });
+        return;
+      }
+
+      mostrarAvisoCopia(!copiado);
+    }
+
+    function mostrarAvisoCopia(manual = false) {
+      elAvisoCopia.classList.remove('hidden');
+      if (manual) {
+        elAvisoCopia.textContent = 'Selecciona el texto del cuadro y presiona Ctrl+C / Cmd+C para copiarlo.';
+      } else {
+        elAvisoCopia.textContent = 'Plantilla copiada al portapapeles. Envíala desde tu correo institucional a laura.iza@docentes.educacion.edu.ec.';
+      }
+
+      elTextoCopiar.textContent = '¡Copiado!';
+      setTimeout(() => {
+        elTextoCopiar.textContent = 'Copiar plantilla de correo';
+      }, 2500);
+    }
+
+    /**
+     * Alterna el modo lectura enfocado.
+     */
+    function alternarModoLectura() {
+      estado.modoLectura = !estado.modoLectura;
+      document.body.classList.toggle('modo-lectura', estado.modoLectura);
+      elBtnModoLectura.setAttribute('aria-pressed', String(estado.modoLectura));
+      elTextoModoLectura.textContent = estado.modoLectura ? 'Salir de lectura' : 'Modo lectura';
+    }
+
+    // Listeners de eventos
+    elInputEstudiante.addEventListener('input', (e) => {
+      estado.estudiante.nombre = e.target.value;
+      sincronizarFichaYCorreo();
+      guardarEstado();
+    });
+
+    elInputCurso.addEventListener('input', (e) => {
+      estado.estudiante.curso = e.target.value;
+      sincronizarFichaYCorreo();
+      guardarEstado();
+    });
+
+    elInputEnlace.addEventListener('input', (e) => {
+      estado.estudiante.enlace = e.target.value;
+      sincronizarFichaYCorreo();
+      guardarEstado();
+    });
+
+    document.getElementById('btnLimpiarFicha').addEventListener('click', () => {
+      estado.estudiante = {
+        nombre: 'Camila Fernanda Andrade Loja',
+        curso: '3.º Bachillerato',
+        enlace: 'https://bitacora-literaria-andrade.blogspot.com'
+      };
+      elInputEstudiante.value = estado.estudiante.nombre;
+      elInputCurso.value = estado.estudiante.curso;
+      elInputEnlace.value = estado.estudiante.enlace;
+      sincronizarFichaYCorreo();
+      guardarEstado();
+    });
+
+    elBuscador.addEventListener('input', (e) => {
+      estado.busqueda = e.target.value;
+      renderAutoresBoom();
+    });
+
+    document.getElementById('btnResetFiltro').addEventListener('click', () => {
+      estado.filtroAutor = 'todos';
+      estado.busqueda = '';
+      elBuscador.value = '';
+      renderFiltrosBoom();
+      renderAutoresBoom();
+    });
+
+    elBtnCopiar.addEventListener('click', copiarPlantillaCorreo);
+    elBtnModoLectura.addEventListener('click', alternarModoLectura);
+
+    // Inicialización al cargar el documento
+    document.addEventListener('DOMContentLoaded', () => {
+      renderEcuatorianos();
+      renderFiltrosBoom();
+      renderAutoresBoom();
+      cargarEstado();
+    });
+  </script>
+</body>
+</html>
